@@ -1,42 +1,69 @@
 import random
-import sys
-print("Let's play a game of rock_paper_scissor")
 
-#==================
-#computer input
-#==================
+print("************************")
+print("   ROCK PAPER SCISSOR GAME")
+print("================================")
 
-choices=["rock","paper","scissor"]
-computer = random.choice(choices)
-
-#==================
-#user input
-#==================
+choices = ["rock", "paper", "scissor"]
 
 
-user=input("\n chose one of the throws :- rock,paper,scissor \n ")
-if(user=="rock"):
-     print("user chose :- \n",user)
-elif(user=="paper"):
-     print("user chose :- \n",user)
-elif(user=="scissor"):
-     print("user chose :- \n",user)
-else:
-    print("Invalid choice")
-    sys.exit()
+user_score = 0
+computer_score = 0
+draw_score = 0
 
+while True:
 
-print("computer chose :- \n",computer)
+  
+    computer = random.choice(choices)
 
-#==================
-#logic behind the game
-#==================
+    
+    user = input(
+        "\nChoose one: rock, paper, or scissor\n"
+    ).lower()
 
-if(user=="rock" and computer=="scissor" or user=="scissor" and computer=="paper" or user=="paper" and computer=="rock" ):
-    print("User Wins")
-elif(user==computer):
-    print("Draw")
-elif(user=="rock" and computer=="paper" or user=="scissor" and computer=="rock" or user=="paper" and computer=="scissor"):
-    print("Computer wins")
-else:
-    print("Invalid choice")
+    if user not in choices:
+        print("❌ Invalid choice! Please choose rock, paper, or scissor.")
+        continue
+
+    print("\nYou chose      :", user)
+    print("Computer chose :", computer)
+
+  
+    if user == computer:
+        print("🤝 Draw!")
+        draw_score += 1
+
+    elif (
+        (user == "rock" and computer == "scissor")
+        or (user == "scissor" and computer == "paper")
+        or (user == "paper" and computer == "rock")
+    ):
+        print("🎉 You Win!")
+        user_score += 1
+
+    else:
+        print("💻 Computer Wins!")
+        computer_score += 1
+
+ 
+    print("\n--------------------------")
+    print("         SCORE")
+    print("--------------------------")
+    print("You      :", user_score)
+    print("Computer :", computer_score)
+    print("Draws    :", draw_score)
+    print("--------------------------")
+
+  
+    play_again = input("\nDo you want to play again? (yes/no): ").lower()
+
+    if play_again != "yes":
+        print("\n==========================")
+        print("       FINAL SCORE")
+        print("==========================")
+        print("You      :", user_score)
+        print("Computer :", computer_score)
+        print("Draws    :", draw_score)
+        print("==========================")
+        print("Thanks for playing! 👋")
+        break
